@@ -24,6 +24,7 @@ import {
 } from './icons';
 import { useCtaLabel } from '@/components/templates/site-form-config';
 import { brandPlaceLabel } from '@/lib/sites/hub-heading';
+import { PremiumMapSection } from './city-map';
 
 const LOWERCASE_WORDS = new Set(['a','an','the','and','but','or','nor','for','yet','so','in','on','at','to','of','by','with','from','as','into']);
 function toTitleCase(str: string): string {
@@ -352,19 +353,24 @@ export function PremiumTemplate({
           </div>
         </section>
 
-        {/* AREAS */}
-        {allAreas.length > 0 && (
+        {/* AREAS + MAP */}
+        {(allAreas.length > 0 || primaryLocation) && (
           <section className="pm-block">
             <div className="pm-wrap">
-              <div className="pm-sechead">
-                <span className="pm-eyebrow">Service Areas</span>
-                <h2>Proudly serving {primaryLocation?.city || 'your area'} &amp; beyond</h2>
-              </div>
-              <div className="pm-areas">
-                {allAreas.map(a => (
-                  <Link key={a.id} className="pm-chip" href={a.href}><span className="pm-pin"><PmIconPin /></span>{a.name}</Link>
-                ))}
-              </div>
+              {allAreas.length > 0 && (
+                <>
+                  <div className="pm-sechead">
+                    <span className="pm-eyebrow">Service Areas</span>
+                    <h2>Proudly serving {primaryLocation?.city || 'your area'} &amp; beyond</h2>
+                  </div>
+                  <div className="pm-areas">
+                    {allAreas.map(a => (
+                      <Link key={a.id} className="pm-chip" href={a.href}><span className="pm-pin"><PmIconPin /></span>{a.name}</Link>
+                    ))}
+                  </div>
+                </>
+              )}
+              <PremiumMapSection location={primaryLocation} />
             </div>
           </section>
         )}

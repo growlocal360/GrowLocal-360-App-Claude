@@ -25,6 +25,7 @@ import {
   Check,
   Loader2,
   ArrowLeft,
+  Pencil,
 } from 'lucide-react';
 
 interface ServiceArea {
@@ -529,6 +530,11 @@ export default function ServiceAreasPage() {
                         onCheckedChange={(v) => handleTogglePriority(area.id, v)}
                       />
                     </label>
+                    <Button variant="ghost" size="sm" asChild title="Edit page content">
+                      <Link href={`/dashboard/sites/${siteId}/settings/service-areas/${area.id}`}>
+                        <Pencil className="h-3.5 w-3.5" />
+                      </Link>
+                    </Button>
                     <Button
                       variant="ghost"
                       size="sm"

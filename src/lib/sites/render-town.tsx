@@ -22,6 +22,7 @@ import { citySlugify } from '@/lib/routing/resolve-segment';
 import { buildMainServiceList, type MainServiceEntry } from '@/lib/sites/main-service-list';
 import { renderCategoryInCity } from '@/lib/sites/render-city-category';
 import { normalizeCategorySlug } from '@/lib/utils/slugify';
+import { townIntroKey } from '@/lib/sites/town-intro';
 import type { NavCategory } from '@/components/templates/local-service-pro/site-header';
 import {
   toPublicSite, toPublicLocation, toPublicAreaDetail, toPublicAreaListing, toPublicCategory,
@@ -124,7 +125,7 @@ export async function renderTownPage(ctx: TownContext, siteSlug: string) {
   const displayReviews = matched.length > 0 ? matched : publicReviews.slice(0, 10);
 
   const introMap = ((base.site.settings as SiteSettings | null)?.city_page_intros) || {};
-  const intro = introMap[`${ctx.primaryCategorySlug}/${area.slug}`.toLowerCase()] || null;
+  const intro = introMap[townIntroKey(ctx.primaryCategoryName, area.slug)] || null;
 
   const location = base.primaryLocation;
   if (!location) return null;

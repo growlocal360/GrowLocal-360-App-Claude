@@ -11,6 +11,7 @@ import { JsonLd, buildBreadcrumbSchema } from '@/lib/schema';
 import { UnifiedLeadForm } from '@/components/templates/local-service-pro/unified-lead-form';
 import { PremiumShell, PremiumPageHero } from './shell';
 import { PmIconPhone, PmIconClock, PmIconPin } from './icons';
+import { PremiumMapSection } from './city-map';
 
 interface PremiumContactPageProps {
   site: PublicRenderSite;
@@ -106,6 +107,9 @@ export function PremiumContactPage({
               </div>
             </div>
           </div>
+        </div>
+        <div className="pm-wrap">
+          <PremiumMapSection location={primaryLocation} />
         </div>
       </section>
     </PremiumShell>

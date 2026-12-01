@@ -327,6 +327,9 @@
 .tpl-premium .pm-who .pm-mt { font-size:12.5px; color:color-mix(in srgb, var(--dark-ink) 50%, transparent); }
 
 /* areas */
+.tpl-premium .pm-mapsec { margin-top:40px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-sm); background:var(--paper-2); height:420px; }
+.tpl-premium .pm-mapsec iframe { display:block; width:100%; height:100%; border:0; }
+@media (max-width:759px){ .tpl-premium .pm-mapsec { height:320px; margin-top:28px; } }
 .tpl-premium .pm-areas { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 @media (min-width:760px){ .tpl-premium .pm-areas { grid-template-columns:repeat(4,1fr); } }
 .tpl-premium .pm-chip { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; font-weight:600; font-size:15px; display:flex; align-items:center; gap:10px; transition:all .2s; color:var(--ink); text-decoration:none; }

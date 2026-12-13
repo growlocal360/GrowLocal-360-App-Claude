@@ -400,6 +400,40 @@ export interface ServiceAreaDB {
   updated_at: string;
 }
 
+/** growth_opportunities row (migration 073): a town with search demand but no page. */
+export interface GrowthOpportunityDB {
+  id: string;
+  site_id: string;
+  kind: 'town';
+  status: 'open' | 'dismissed' | 'accepted';
+  town_name: string;
+  town_state: string | null;
+  town_slug: string;
+  action: 'add_town' | 'add_page';
+  suggested_url: string;
+  source: 'known_town' | 'geocoded' | 'state_hint';
+  confidence: 'high' | 'medium';
+  confidence_score: number;
+  impact_score: number;
+  rank_score: number;
+  rank: number;
+  impressions: number;
+  clicks: number;
+  avg_position: number | null;
+  best_position: number | null;
+  query_count: number;
+  top_queries: Array<{ query: string; impressions: number; clicks: number; position: number; page_url: string | null }>;
+  services: Array<{ name: string; impressions: number }>;
+  distance_miles: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  reason: string | null;
+  data_window_start: string | null;
+  data_window_end: string | null;
+  first_detected_at: string;
+  detected_at: string;
+}
+
 export interface Location {
   id: string;
   site_id: string;

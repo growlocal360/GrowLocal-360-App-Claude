@@ -19,6 +19,7 @@ import { gbpAutomationDaily, gbpAutomationRequested } from '@/lib/inngest/functi
 import { monthlyReports, monthlyReportRequested } from '@/lib/inngest/functions/monthly-report';
 import { weeklyDigest, profileWatchNightly } from '@/lib/inngest/functions/digest-and-watch';
 import { rankTrackingWeekly, rankTrackingRequested, rankAiRequested } from '@/lib/inngest/functions/rank-tracking';
+import { gscSyncWeekly } from '@/lib/inngest/functions/gsc-sync';
 
 export const { GET, POST, PUT } = serve({
   client: inngest,
@@ -47,5 +48,6 @@ export const { GET, POST, PUT } = serve({
     rankTrackingWeekly,
     rankTrackingRequested,
     rankAiRequested,
+    gscSyncWeekly,
   ],
 });

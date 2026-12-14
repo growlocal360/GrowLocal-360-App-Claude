@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { verifySiteAccess } from '@/lib/auth/permissions';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { syncGscForSite } from '@/lib/google/gsc-sync';
+import { refreshTownOpportunities } from '@/lib/growth/town-opportunities-store';
 
 // POST - Sync GSC data for this site ("Sync Now")
 export async function POST(
@@ -41,7 +42,18 @@ export async function POST(
       return NextResponse.json({ error }, { status });
     }
 
-    return NextResponse.json({ success: true, queriesImported: result.queriesImported });
+    // Re-detect Growth Opportunities from the fresh data. A failure here never
+    // fails the sync; the weekly job tries again.
+    let opportunitiesFound: number | null = null;
+    try {
+      const opp = await refreshTownOpportunities(createAdminClient(), siteId);
+      if (opp.ok) opportunitiesFound = opp.found;
+      else console.warn('Growth opportunities skipped:', opp.skipped);
+    } catch (e) {
+      console.error('Growth opportunities refresh failed:', e);
+    }
+
+    return NextResponse.json({ success: true, queriesImported: result.queriesImported, opportunitiesFound });
   } catch (error) {
     console.error('GSC sync failed:', error);
     const message = error instanceof Error ? error.message : 'Sync failed';

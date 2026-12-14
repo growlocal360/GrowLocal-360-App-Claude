@@ -51,6 +51,7 @@ import { isBrandApplicable } from '@/lib/brands/brand-applicable';
 import { getActiveOrgIdClient } from '@/lib/auth/active-org-client';
 import { GBPConnectCard } from '@/components/sites/gbp-connect-card';
 import { ReputationCard } from '@/components/sites/reputation-card';
+import { GrowthOpportunitiesCard } from '@/components/sites/growth-opportunities-card';
 
 interface SiteData {
   id: string;
@@ -1065,6 +1066,9 @@ export default function SiteDashboardPage() {
               </Button>
             </CardContent>
           </Card>
+
+          {/* Growth Opportunities: towns from Search Console with no page yet */}
+          <GrowthOpportunitiesCard siteId={siteId} />
 
           {/* Monthly report */}
           <Card className="hover:border-[#00ef99]/20 transition-colors">
